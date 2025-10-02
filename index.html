@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Song Requests for DJ</title>
+  <meta name="description" content="Mobile‑friendly song request page with validation, voting, and a DJ queue view." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="title">🎧 Live Song Requests</div>
+        <div class="subtitle">Pick a suggestion and press <b>Request</b> — the DJ manages and filters the queue.</div>
+      </div>
+      <div class="row wrap">
+        <button id="showQR" class="secondary" title="Show QR code to this page">Show QR</button>
+        <button id="shareBtn" class="ghost" title="Share link">Share Link</button>
+      </div>
+    </header>
+
+    <div class="grid two">
+      <!-- Requester side -->
+      <section class="card pad">
+        <h3 class="h3">Make a request</h3>
+        <p class="small">Click <b>Request</b> on a suggestion. Or fill both fields then press <b>Enter</b>.</p>
+        <div class="row wrap gap-lg">
+          <div class="flex-1-220">
+            <label for="requester">Your name (optional)</label>
+            <input id="requester" type="text" placeholder="e.g., Alice"/>
+          </div>
+          <div class="flex-1-220">
+            <label for="artist">Artist (searches artist names)</label>
+            <input id="artist" type="search" placeholder="e.g., Tayc" autocomplete="off"/>
+            <div id="artistResults" class="results hidden"></div>
+          </div>
+          <div class="flex-1-280">
+            <label for="title">Song (searches track titles)</label>
+            <input id="title" type="search" placeholder="e.g., D O D O" autocomplete="off"/>
+            <div id="titleResults" class="results hidden"></div>
+          </div>
+        </div>
+        <div class="row wrap mtop-10 gap-lg">
+          <label class="chip"><input id="validateToggle" type="checkbox" checked style="accent-color:var(--brand);"> Validate with iTunes Search</label>
+          <span class="small">(Confirms spelling; suggests official metadata.)</span>
+        </div>
+        <div id="validation" class="small muted mtop-8"></div>
+      </section>
+
+      <!-- DJ side -->
+      <section class="card pad">
+        <div class="row space-between">
+          <h3 class="h3">DJ Queue</h3>
+          <div class="row gap-lg">
+            <div class="pill-input"><span class="small">DJ PIN</span><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" placeholder="****" class="pin-input"></div>
+            <button id="toggleDJ" class="secondary">Enter DJ Mode</button>
+          </div>
+        </div>
+        <div class="small muted">Use filters and sorting. If <b>no filter</b> is selected, all requests are shown.</div>
+        <div class="divider"></div>
+
+        <!-- Filters & Sorting -->
+        <div class="row wrap mtop-8 gap-xl">
+          <div class="row wrap gap-md" id="filters">
+            <button id="filterClear" class="chip lg filter dj-only" data-status="clear">Clear</button>
+            <button class="chip lg filter" data-status="approved">Approved <span class="mini-count" id="btnCountApproved">0</span></button>
+            <button class="chip lg filter" data-status="pending">Pending <span class="mini-count" id="btnCountPending">0</span></button>
+            <button class="chip lg filter" data-status="played">Played <span class="mini-count" id="btnCountPlayed">0</span></button>
+            <button class="chip lg filter" data-status="rejected">Rejected <span class="mini-count" id="btnCountRejected">0</span></button>
+          </div>
+          <div class="select-wrap">
+            <span class="chip lg label">Sorted by:</span>
+            <div class="select pretty-select" aria-label="Sort">
+              <select id="sortSelect">
+                <option value="">None</option>
+                <option value="likes">Likes</option>
+                <option value="time">Time added</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="listAll" class="list mtop-8"></div>
+      </section>
+    </div>
+
+    <!-- QR Panel (now uses plain <img> source, no external JS lib required) -->
+    <div id="qrPanel" class="card pad hidden mtop-16">
+      <div class="row space-between center">
+        <div>
+          <div class="section-title">QR code for this page</div>
+          <div class="small">Guests can scan to open <span id="pageUrl"></span></div>
+        </div>
+        <button id="closeQR" class="ghost">Close</button>
+      </div>
+      <div class="qr-wrap mtop-10">
+        <img id="qrimg" class="qr" alt="QR code" width="200" height="200"/>
+        <div class="row wrap gap-lg">
+          <button id="copyLink">Copy Link</button>
+          <a id="openSelfLink" class="link" href="#" target="_blank" rel="noopener">Open link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
